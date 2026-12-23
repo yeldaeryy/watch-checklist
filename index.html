@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marvel watch checklist</title>
+<meta name="description" content="Tick off every MCU movie in order, rate them and see how many hours you have left. Unofficial fan-made checklist.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b1533">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#120c0c);--ink:light-dark(#1a1010,#f6efe6);--gold:#ffc82e;--card:light-dark(#ffffff,#221717);--line:light-dark(#1a1010,#000);--mute:light-dark(#6b5a55,#b9a9a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,.big{font-family:Bangers,Impact,sans-serif;letter-spacing:.02em;font-weight:400}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#0b1533,#1f3a78);min-height:clamp(340px,52vh,460px);padding-block:28px 0;border-bottom:4px solid #000;display:flex}
+header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1.3px,transparent 1.5px);background-size:11px 11px;pointer-events:none}
+.moon{position:absolute;right:9%;top:22px;width:clamp(56px,9vw,90px);aspect-ratio:1;border-radius:50%;background:#fff3c4;box-shadow:0 0 40px 10px rgba(255,236,170,.35)}
+.city{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%}
+header .wrap{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;align-self:flex-start;font-size:clamp(38px,7vw,54px);line-height:1.05;color:#1a1010;background:var(--gold);border:4px solid #000;padding:6px 16px 2px;box-shadow:6px 6px 0 #000;transform:rotate(-2deg)}
+.sub{margin:0;font-weight:600;max-width:34em;text-shadow:0 1px 3px #000}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(10,14,32,.7);border:3px solid #000;border-radius:12px;padding:10px 14px;box-shadow:4px 4px 0 #000;max-width:560px}
+.big{font-size:clamp(44px,9vw,64px);line-height:.9;color:var(--gold);text-shadow:3px 3px 0 #000}
+.big small{font-size:.5em;color:#fff}
+.meter{flex:1 1 180px;height:24px;background:#fff;border:3px solid #000;border-radius:12px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--gold);border-right:3px solid #000;transition:width .4s}
+#next{font:700 16px/1.3 Barlow,sans-serif;text-align:left;min-height:44px;padding:6px 14px;color:#1a1010;background:var(--gold);border:3px solid #000;border-radius:10px;cursor:pointer;flex:1 1 220px}
+#left{margin:0;font-weight:600;font-size:15px;flex:1 1 180px}
+</style>
+<header class="band">
+  <div class="moon"></div>
+  <svg class="city" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#16224a">
+      <rect x="0" y="120" width="90" height="140"/><rect x="80" y="70" width="70" height="190"/><rect x="160" y="140" width="110" height="120"/><rect x="290" y="40" width="60" height="220"/><rect x="300" y="18" width="40" height="24"/><rect x="318" y="0" width="4" height="20"/>
+      <rect x="370" y="110" width="90" height="150"/><rect x="470" y="80" width="80" height="180"/><rect x="560" y="150" width="120" height="110"/><rect x="700" y="60" width="70" height="200"/><rect x="790" y="120" width="100" height="140"/><rect x="900" y="30" width="80" height="230"/><rect x="990" y="100" width="90" height="160"/><rect x="1090" y="140" width="110" height="120"/>
+    </g>
+    <g id="win" fill="#ffd866"></g>
+    <rect x="0" y="246" width="1200" height="14" fill="#0a1128"/>
+  </svg>
+  <div class="wrap">
+    <h1>Marvel watch checklist</h1>
+    <p class="sub">Every MCU movie in release order, the series that matter, and the bonus movies that set them up.</p>
+    <div class="score">
+      <div class="big"><span id="done">0</span><small> / <span id="total">66</span></small></div>
+      <div class="meter" role="progressbar" aria-label="Watched" id="meter"><i id="fill"></i></div>
+      <button id="next" type="button"></button><p id="left"></p>
+    </div>
+    <div style="height:clamp(70px,14vh,130px)"></div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:2px solid var(--line);padding-block:10px}
+.bar .wrap{display:grid;gap:8px}
+#q{width:100%;min-height:44px;font:600 16px Barlow,sans-serif;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink)}
+#q:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:3px;margin:-3px;scrollbar-width:none}
+.chips button,.opts button{flex:none;font:700 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true],.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;padding-top:16px}
+.opts .reset{margin-left:auto;border-style:dashed;color:var(--mute)}
+#ohelp{margin:8px 0 0;font-size:14px;color:var(--mute)}
+</style>
+<nav class="bar band"><div class="wrap">
+  <input id="q" type="search" placeholder="Search a title" aria-label="Search a title" autocomplete="off">
+  <div class="chips">
+    <button id="f-all" data-f="all" aria-pressed="true">All</button>
+    <button id="f-left" data-f="left" aria-pressed="false">Still to watch</button>
+    <button id="f-movie" data-f="movie" aria-pressed="false">Movies</button>
+    <button id="f-tv" data-f="tv" aria-pressed="false">Series</button>
+    <button id="f-fav" data-f="fav" aria-pressed="false">★ Favourites</button>
+  </div>
+</div></nav>
+<div class="band"><div class="wrap">
+  <div class="opts">
+    <button id="o-rel" data-o="release" aria-pressed="true">Release order</button>
+    <button id="o-best" data-o="best" aria-pressed="false">Best watch order</button>
+    <button id="install" hidden>Install app</button>
+    <button id="reset" class="reset">Clear all</button>
+  </div>
+  <p id="ohelp"></p>
+</div></div>
+
+<style>
+main{padding-block:20px 48px}
+section{margin-top:22px}
+.item{scroll-margin-top:150px}
+.flash{animation:fl 1.6s}
+@keyframes fl{0%,60%{outline:5px solid var(--gold);outline-offset:3px}100%{outline:5px solid transparent;outline-offset:3px}}
+.ph{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 14px;text-align:left;font:inherit;color:#fff;background:var(--c);border:3px solid #000;border-radius:12px;padding:10px 16px;box-shadow:4px 4px 0 #000;cursor:pointer;background-image:radial-gradient(rgba(0,0,0,.16) 1.2px,transparent 1.4px);background-size:10px 10px}
+.ph h2{margin:0;font-size:30px;line-height:1.05;text-shadow:2px 2px 0 #000}
+.ph .cnt{font-weight:700;font-size:15px}
+.ph .mini{grid-column:1/-1;height:10px;background:rgba(0,0,0,.35);border-radius:5px;overflow:hidden}
+.ph .mini i{display:block;height:100%;background:#fff}
+.ph .arrow{display:inline-block;transition:transform .2s;margin-left:6px}
+.ph[aria-expanded=false] .arrow{transform:rotate(-90deg)}
+.note{margin:10px 0 0;font-size:14px;color:var(--mute)}
+ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:4px 12px;background:var(--card);border:3px solid var(--line);border-left:10px solid var(--c);border-radius:10px;padding:10px 14px;box-shadow:4px 4px 0 var(--line)}
+.box{width:40px;height:40px;border:3px solid var(--line);border-radius:8px;display:grid;place-items:center;background:var(--bg);cursor:pointer;padding:0}
+.box svg{width:24px;height:24px;opacity:0}
+.tbtn{all:unset;cursor:pointer;display:block}
+.tbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.t{font-weight:700;font-size:17px;line-height:1.25}
+.m{font-size:14px;color:var(--mute)}
+.tag{font:700 13px Barlow,sans-serif;padding:3px 10px;border-radius:12px;border:2px solid var(--line);white-space:nowrap}
+.tv .tag{background:var(--gold);color:#1a1010}
+.bonus .tag{background:#d7262d;color:#fff}
+.stars{grid-column:2/-1;display:flex;gap:2px;align-items:center}
+.stars button{background:none;border:0;padding:0;width:34px;height:34px;font-size:24px;line-height:1;color:light-dark(#d8ccc4,#4a3a36);cursor:pointer}
+.stars button.lit{color:#f5b301;text-shadow:1px 1px 0 #000}
+.stars span{font-size:13px;color:var(--mute);margin-left:6px}
+.on{background:light-dark(#fff6d8,#33270f)}
+.on .box{background:var(--c)}
+.on .box svg{opacity:1}
+.on .t{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
+.empty{padding:30px 0;font-weight:600;color:var(--mute)}
+footer{font-size:13px;color:var(--mute);padding-block:0 32px}
+</style>
+<main class="band"><div class="wrap" id="list"></div></main>
+<footer class="band"><div class="wrap">Your ticks and stars are saved in this browser only. Running times are approximate, and series count every season out so far. Unofficial fan-made checklist, not affiliated with Marvel, Disney or Sony.</div></footer>
+
+<script>
+{
+const D=[
+["m","Iron Man",2008,1],["m","The Incredible Hulk",2008,1],["m","Iron Man 2",2010,1],["m","Thor",2011,1],["m","Captain America: The First Avenger",2011,1],["m","The Avengers",2012,1],
+["m","Iron Man 3",2013,2],["m","Thor: The Dark World",2013,2],["m","Captain America: The Winter Soldier",2014,2],["m","Guardians of the Galaxy",2014,2],["m","Avengers: Age of Ultron",2015,2],["m","Ant-Man",2015,2],
+["m","Captain America: Civil War",2016,3],["m","Doctor Strange",2016,3],["m","Guardians of the Galaxy Vol. 2",2017,3],["m","Spider-Man: Homecoming",2017,3],["m","Thor: Ragnarok",2017,3],["m","Black Panther",2018,3],["m","Avengers: Infinity War",2018,3],["m","Ant-Man and the Wasp",2018,3],["m","Captain Marvel",2019,3],["m","Avengers: Endgame",2019,3],["m","Spider-Man: Far From Home",2019,3],
+["t","WandaVision",2021,4],["t","Loki",2021,4],["m","Black Widow",2021,4],["m","Shang-Chi and the Legend of the Ten Rings",2021,4],["m","Eternals",2021,4],["t","Hawkeye",2021,4],["m","Spider-Man: No Way Home",2021,4],["m","Doctor Strange in the Multiverse of Madness",2022,4],["t","Ms. Marvel",2022,4],["m","Thor: Love and Thunder",2022,4],["m","Black Panther: Wakanda Forever",2022,4],
+["m","Ant-Man and the Wasp: Quantumania",2023,5],["m","Guardians of the Galaxy Vol. 3",2023,5],["m","The Marvels",2023,5],["m","Deadpool & Wolverine",2024,5],["m","Captain America: Brave New World",2025,5],["t","Daredevil: Born Again",2025,5],["m","Thunderbolts*",2025,5],
+["m","The Fantastic Four: First Steps",2025,6],["t","The Punisher: One Last Kill",2026,6],["m","Spider-Man: Brand New Day",2026,6],["m","Avengers: Doomsday",2026,6],
+["b","Blade",1998,0,"Before Deadpool & Wolverine"],["b","X-Men",2000,0,"Before Avengers: Doomsday"],["b","Spider-Man",2002,0,"Before No Way Home"],["b","X2",2003,0,"Before Avengers: Doomsday"],["b","Spider-Man 2",2004,0,"Before No Way Home"],
+["b","Elektra",2005,0,"Before Deadpool & Wolverine"],["b","Fantastic Four",2005,0,"Before Deadpool & Wolverine"],["b","X-Men: The Last Stand",2006,0,"Before Avengers: Doomsday"],["b","Spider-Man 3",2007,0,"Before No Way Home"],["b","X-Men: First Class",2011,0,"Before Avengers: Doomsday"],
+["b","The Amazing Spider-Man",2012,0,"Before No Way Home"],["b","X-Men: Days of Future Past",2014,0,"Before Avengers: Doomsday"],["b","The Amazing Spider-Man 2",2014,0,"Before No Way Home"],["b","Daredevil (Netflix series)",2015,0,"Before Daredevil: Born Again"],
+["b","Deadpool",2016,0,"Before Deadpool & Wolverine"],["b","X-Men: Apocalypse",2016,0,"Before Avengers: Doomsday"],["b","Logan",2017,0,"Before Deadpool & Wolverine"],["b","Venom",2018,0,"Before No Way Home"],["b","Deadpool 2",2018,0,"Before Deadpool & Wolverine"],
+["b","X-Men: Dark Phoenix",2019,0,"Before Avengers: Doomsday"],["b","Venom: Let There Be Carnage",2021,0,"Before No Way Home"]
+];
+const MIN={"Iron Man": 126, "The Incredible Hulk": 112, "Iron Man 2": 124, "Thor": 115, "Captain America: The First Avenger": 124, "The Avengers": 143, "Iron Man 3": 130, "Thor: The Dark World": 112, "Captain America: The Winter Soldier": 136, "Guardians of the Galaxy": 121, "Avengers: Age of Ultron": 141, "Ant-Man": 117, "Captain America: Civil War": 147, "Doctor Strange": 115, "Guardians of the Galaxy Vol. 2": 136, "Spider-Man: Homecoming": 133, "Thor: Ragnarok": 130, "Black Panther": 134, "Avengers: Infinity War": 149, "Ant-Man and the Wasp": 118, "Captain Marvel": 124, "Avengers: Endgame": 181, "Spider-Man: Far From Home": 129, "WandaVision": 350, "Loki": 590, "Black Widow": 134, "Shang-Chi and the Legend of the Ten Rings": 132, "Eternals": 156, "Hawkeye": 290, "Spider-Man: No Way Home": 148, "Doctor Strange in the Multiverse of Madness": 126, "Ms. Marvel": 280, "Thor: Love and Thunder": 119, "Black Panther: Wakanda Forever": 161, "Ant-Man and the Wasp: Quantumania": 125, "Guardians of the Galaxy Vol. 3": 150, "The Marvels": 105, "Deadpool & Wolverine": 128, "Captain America: Brave New World": 118, "Daredevil: Born Again": 830, "Thunderbolts*": 127, "The Fantastic Four: First Steps": 114, "The Punisher: One Last Kill": 48, "Spider-Man: Brand New Day": 150, "Avengers: Doomsday": 150, "Blade": 120, "X-Men": 104, "Spider-Man": 121, "X2": 134, "Spider-Man 2": 127, "Elektra": 97, "Fantastic Four": 106, "X-Men: The Last Stand": 104, "Spider-Man 3": 139, "X-Men: First Class": 132, "The Amazing Spider-Man": 136, "X-Men: Days of Future Past": 132, "The Amazing Spider-Man 2": 142, "Daredevil (Netflix series)": 2100, "Deadpool": 108, "X-Men: Apocalypse": 144, "Logan": 137, "Venom": 112, "Deadpool 2": 119, "X-Men: Dark Phoenix": 114, "Venom: Let There Be Carnage": 97};
+const PH={1:['Phase 1','#d7262d'],2:['Phase 2','#2563d9'],3:['Phase 3','#7a35c9'],4:['Phase 4','#0b8f7c'],5:['Phase 5','#e07800'],6:['Phase 6','#d4145a'],0:['Bonus (not MCU)','#4a4f5c']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const items=D.map(([k,t,y,p,w])=>({k,t,y,p,w,min:MIN[t],id:slug(t)}));
+let n=0;items.forEach(x=>{if(x.k==='m')x.n=++n});
+// best watch order: each bonus title goes right before the title it sets up
+const best=[];items.filter(x=>x.k!=='b').forEach(x=>{
+  items.filter(b=>b.k==='b'&&('Spider-Man: '+b.w.slice(7)===x.t||b.w.slice(7)===x.t)).forEach(b=>{b.bp=x.p;best.push(b)});best.push(x)});
+const list=()=>order==='best'?best:items;
+const ph=x=>order==='best'&&x.k==='b'?x.bp:x.p;
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
+const dur=m=>{const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):r+' min'};
+const len=x=>x.min>=240?'about '+Math.round(x.min/60)+' h':dur(x.min);
+const sum=a=>Math.round(a.reduce((n,x)=>n+x.min,0)/60);
+const K4='mcu-order-v1',K5='mcu-undo-v1';
+const K1='mcu-watch-v1',K2='mcu-ratings-v1',K3='mcu-folded-v1';
+let seen={},stars={},folded={},filter='all',order='release',q='',undo=null;
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}};
+const save=()=>{try{localStorage.setItem(K1,JSON.stringify(seen));localStorage.setItem(K2,JSON.stringify(stars));localStorage.setItem(K3,JSON.stringify(folded));localStorage.setItem(K4,JSON.stringify(order));localStorage.setItem(K5,JSON.stringify(undo))}catch(e){}};
+const check='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const $=i=>document.getElementById(i);
+
+// skyline windows
+{let w='';const B=[[0,120,90],[80,70,70],[160,140,110],[290,40,60],[370,110,90],[470,80,80],[560,150,120],[700,60,70],[790,120,100],[900,30,80],[990,100,90],[1090,140,110]];let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;
+for(const [x,y,wd] of B)for(let yy=y+12;yy<236;yy+=18)for(let xx=x+10;xx<x+wd-10;xx+=16)if(r()<.32)w+=`<rect x="${xx}" y="${yy}" width="7" height="9" opacity="${(.5+r()*.5).toFixed(2)}"/>`;
+$('win').innerHTML=w;}
+
+function card(x){
+  const on=!!seen[x.id],r=stars[x.id]||0;
+  const st=on?`<div class="stars" role="group" aria-label="Rate ${esc(x.t)}">`+[1,2,3,4,5].map(i=>`<button data-rate="${i}" data-id="${x.id}" class="${i<=r?'lit':''}" aria-label="${i} star${i>1?'s':''}" aria-pressed="${i===r}">★</button>`).join('')+`<span>${r?r+' / 5':'Rate it'}</span></div>`:'';
+  return `<li id="i-${x.id}" class="item ${x.k==='t'?'tv':x.k==='b'?'bonus':'movie'}${on?' on':''}" style="--c:${PH[x.p][1]}"><button class="box" data-id="${x.id}" aria-pressed="${on}" aria-label="Watched ${esc(x.t)}">${check}</button><button class="tbtn" data-id="${x.id}"><span class="t">${esc(x.t)}</span><br><span class="m">${x.y} · ${len(x)}${x.n?' · Movie #'+x.n:''}${x.w?' · '+esc(x.w):''}</span></button><span class="tag">${x.k==='t'?'Series':x.k==='b'?'Bonus':'Movie'}</span>${st}</li>`;
+}
+
+let armed=false;
+const nextUp=()=>order==='best'?best.find(x=>!seen[x.id]):items.find(x=>!seen[x.id]&&x.k!=='b')||items.find(x=>!seen[x.id]);
+
+function draw(){
+  const qq=norm(q);
+  const show=list().filter(x=>!qq||norm(x.t).includes(qq)).filter(x=>filter==='all'||(filter==='movie'&&x.k!=='t')||(filter==='tv'&&x.k==='t')||(filter==='left'&&!seen[x.id])||(filter==='fav'&&(stars[x.id]||0)>=4));
+  let html='';
+  for(const p of [1,2,3,4,5,6,0]){
+    let g=show.filter(x=>ph(x)===p);if(!g.length)continue;
+    if(filter==='fav')g=g.sort((a,b)=>stars[b.id]-stars[a.id]);
+    const all=items.filter(x=>ph(x)===p),todo=all.filter(x=>!seen[x.id]),d=all.length-todo.length,open=!!qq||!folded[p];
+    html+=`<section style="--c:${PH[p][1]}"><button class="ph" data-ph="${p}" aria-expanded="${open}"><h2>${PH[p][0]}<span class="arrow">▾</span></h2><span class="cnt">${d} / ${all.length}${todo.length?` · ${Math.max(1,sum(todo))} h left`:' · done'}</span><span class="mini"><i style="width:${d/all.length*100}%"></i></span></button>`;
+    if(open)html+=(p?'':'<p class="note">Made by Sony, Fox or Netflix, so not part of the MCU, but they set up later MCU movies and shows.</p>')+'<ul>'+g.map(card).join('')+'</ul>';
+    html+='</section>';
+  }
+  $('list').innerHTML=html||`<p class="empty">${qq?'No title matches that search with this filter.':filter==='fav'?'No favourites yet. Tick a movie, then give it 4 or 5 stars.':'Nothing left to watch. You finished it all!'}</p>`;
+  const done=items.filter(x=>seen[x.id]).length;
+  $('done').textContent=done;$('total').textContent=items.length;
+  $('fill').style.width=(done/items.length*100)+'%';
+  $('meter').setAttribute('aria-valuenow',done);$('meter').setAttribute('aria-valuemax',items.length);
+  const nx=nextUp();
+  $('next').textContent=nx?'Up next: '+nx.t+(nx.k==='t'?' (series)':'')+' ↓':'All done!';$('next').disabled=!nx;
+  const todo=items.filter(x=>!seen[x.id]),mcu=sum(todo.filter(x=>x.k!=='b')),bon=sum(todo.filter(x=>x.k==='b'));
+  $('left').textContent=todo.length?`About ${mcu+bon} h left: ${mcu} h MCU, ${bon} h bonus`:'You watched everything.';
+  $('ohelp').textContent=order==='best'?'Bonus titles sit right before the movie or series they set up.':'Bonus titles are together at the bottom.';
+  document.querySelectorAll('[data-f]').forEach(o=>o.setAttribute('aria-pressed',o.dataset.f===filter));
+  document.querySelectorAll('[data-o]').forEach(o=>o.setAttribute('aria-pressed',o.dataset.o===order));
+  if(!armed)$('reset').textContent=undo?'Undo clear':'Clear all';
+}
+
+$('list').addEventListener('click',e=>{
+  const ph=e.target.closest('[data-ph]');if(ph){const p=ph.dataset.ph;if(folded[p])delete folded[p];else folded[p]=1;save();draw();return}
+  const rb=e.target.closest('[data-rate]');if(rb){const i=rb.dataset.id,v=+rb.dataset.rate;if(stars[i]===v)delete stars[i];else stars[i]=v;save();draw();return}
+  const b=e.target.closest('.box,.tbtn');if(!b)return;const i=b.dataset.id;undo=null;if(seen[i])delete seen[i];else seen[i]=1;save();draw();
+});
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;draw()}));
+document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{order=b.dataset.o;save();draw()}));
+$('q').addEventListener('input',()=>{q=$('q').value;draw()});
+$('next').addEventListener('click',()=>{const x=nextUp();if(!x)return;filter='all';q=$('q').value='';delete folded[ph(x)];save();draw();
+  const el=$('i-'+x.id);el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});el.classList.add('flash')});
+$('reset').addEventListener('click',()=>{
+  if(undo){seen=undo.seen;stars=undo.stars;undo=null;save();draw();return}
+  if(!Object.keys(seen).length&&!Object.keys(stars).length)return;
+  if(!armed){armed=true;$('reset').textContent='Tap again to clear';setTimeout(()=>{if(armed){armed=false;draw()}},3000);return}
+  armed=false;undo={seen,stars};seen={};stars={};save();draw()});
+addEventListener('claude:export',e=>e.detail.setRows('#list',items.map(x=>({'Title':x.t,'Type':x.k==='t'?'Series':x.k==='b'?'Bonus':'Movie','Year':String(x.y),'Length':len(x),'Phase':x.p?String(x.p):'Bonus','Watched':seen[x.id]?'Yes':'No','Stars':stars[x.id]?String(stars[x.id]):''}))));
+
+function start(d){
+  seen=load(K1);stars=load(K2);folded=load(K3);order=load(K4)==='best'?'best':'release';const u=load(K5);undo=u.seen?u:null;
+  if(d&&d.seen){seen=d.seen;stars=d.stars||stars;folded=d.folded||folded}
+  if(d&&d.filter)filter=d.filter;
+  if(d&&d.q)q=$('q').value=d.q;
+  window.claude?.hot?.snapshot?.(()=>({seen,stars,folded,filter,q}));
+  draw();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+{
+  let ask=null;const b=document.getElementById('install');
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;b.hidden=false});
+  b.addEventListener('click',async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;b.hidden=true});
+  addEventListener('appinstalled',()=>{b.hidden=true});
+}
+</script>
+</body>
+</html>
